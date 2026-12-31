@@ -9,7 +9,7 @@ interface SafeAdSlotProps {
 
 /** Safe, non-personalized AdSense slot. It renders nothing unless policy allows it. */
 export default function SafeAdSlot({ surface, isPlusSubscriber = false, className = '' }: SafeAdSlotProps) {
-  const slotRef = useRef<HTMLElement>(null)
+  const slotRef = useRef<HTMLModElement>(null)
   const allowed = canRenderAd({ surface, isPlusSubscriber })
 
   useEffect(() => {
