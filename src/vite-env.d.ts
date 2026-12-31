@@ -13,10 +13,8 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-declare global {
-  interface Window {
-    adsbygoogle?: unknown[]
-  }
+interface Window {
+  adsbygoogle?: unknown[]
 }
 
 declare module '*.css' {
