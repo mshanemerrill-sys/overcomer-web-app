@@ -4,13 +4,14 @@ import { canRenderAd, type AdSurface } from '../lib/advertisingPolicy'
 interface SafeAdSlotProps {
   surface: AdSurface
   isPlusSubscriber?: boolean
+  consentGranted?: boolean
   className?: string
 }
 
 /** Safe, non-personalized AdSense slot. It renders nothing unless policy allows it. */
-export default function SafeAdSlot({ surface, isPlusSubscriber, className = '' }: SafeAdSlotProps) {
+export default function SafeAdSlot({ surface, isPlusSubscriber, consentGranted, className = '' }: SafeAdSlotProps) {
   const slotRef = useRef<HTMLModElement>(null)
-  const allowed = canRenderAd({ surface, isPlusSubscriber })
+  const allowed = canRenderAd({ surface, isPlusSubscriber, consentGranted })
 
   useEffect(() => {
     if (!allowed) return
