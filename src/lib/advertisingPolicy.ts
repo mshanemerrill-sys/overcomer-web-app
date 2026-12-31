@@ -13,7 +13,7 @@ export const BLOCKED_AD_CATEGORIES = [
 
 export const AD_FREE_SURFACES: ReadonlySet<AdSurface> = new Set([
   'companion', 'journal', 'sos', 'recovery-exercise', 'mental-health',
-  'spiritual-warfare', 'community-testimony', 'auth',
+  'spiritual-warfare', 'community-testimony', 'auth', 'bible',
 ])
 
 export function isAdFreeSurface(surface: AdSurface): boolean {
@@ -21,7 +21,7 @@ export function isAdFreeSurface(surface: AdSurface): boolean {
 }
 
 export function canRenderAd(input: { surface: AdSurface; isPlusSubscriber?: boolean }): boolean {
-  if (input.isPlusSubscriber || isAdFreeSurface(input.surface)) return false
+  if (input.isPlusSubscriber !== false || isAdFreeSurface(input.surface)) return false
   return import.meta.env.VITE_ADS_ENABLED === 'true'
     && Boolean(import.meta.env.VITE_ADSENSE_CLIENT_ID)
     && Boolean(import.meta.env.VITE_ADSENSE_SLOT_ID)

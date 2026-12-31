@@ -8,7 +8,7 @@ interface SafeAdSlotProps {
 }
 
 /** Safe, non-personalized AdSense slot. It renders nothing unless policy allows it. */
-export default function SafeAdSlot({ surface, isPlusSubscriber = false, className = '' }: SafeAdSlotProps) {
+export default function SafeAdSlot({ surface, isPlusSubscriber, className = '' }: SafeAdSlotProps) {
   const slotRef = useRef<HTMLModElement>(null)
   const allowed = canRenderAd({ surface, isPlusSubscriber })
 
@@ -27,19 +27,21 @@ export default function SafeAdSlot({ surface, isPlusSubscriber = false, classNam
     }
     const element = slotRef.current
     if (!element || element.dataset.loaded === 'true') return
-    element.dataset.loaded = 'true'
     element.setAttribute('data-ad-client', clientId)
     element.setAttribute('data-ad-slot', slotId)
     element.setAttribute('data-ad-format', 'auto')
     element.setAttribute('data-full-width-responsive', 'true')
     element.setAttribute('data-adtest', import.meta.env.DEV ? 'on' : 'off')
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      if (!element.isConnected || element.dataset.loaded === 'true') return
+      element.dataset.loaded = 'true'
       try {
         ;(window.adsbygoogle = window.adsbygoogle || []).push({})
       } catch {
-        element.remove()
+        element.style.display = 'none'
       }
     }, 0)
+    return () => window.clearTimeout(timer)
   }, [allowed])
 
   if (!allowed) return null

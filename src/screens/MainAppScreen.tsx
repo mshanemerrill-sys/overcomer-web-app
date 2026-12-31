@@ -7,7 +7,7 @@ import CompanionTab from './tabs/CompanionTab'
 import JournalTab from './tabs/JournalTab'
 import BibleTab from './tabs/BibleTab'
 import SOSOverlay from '../components/SOSOverlay'
-import SafeAdSlot from '../components/SafeAdSlot'
+
 import type { FocusPath } from '../lib/types'
 
 type TabType = 'freedom' | 'inspiration' | 'companion' | 'journal' | 'bible'
